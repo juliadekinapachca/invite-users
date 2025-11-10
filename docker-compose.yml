@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  pachka-invite:
+    build: .
+    environment:
+      - PACHCA_API_URL=https://api.pachca.com/api/shared/v1
+      - PACHCA_ADMIN_TOKEN=${PACHCA_ADMIN_TOKEN}
+    volumes:
+      - ./users.csv:/app/users.csv:ro
+      - ./logs:/app/logs
+    working_dir: /app
+    restart: "no" 
